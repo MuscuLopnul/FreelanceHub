@@ -11,5 +11,9 @@ namespace FreelanceHub.Services.Core.Interfaces
 
         Task<IEnumerable<ProjectViewModel>> GetMyProjectsAsync(
             string clientId);
+        Task<ProjectDetailsViewModel?> GetDetailsAsync(
+          Guid id, string clientId);
+
+        Task<bool> DeleteAsync(Guid id, string clientId);
     }
 }

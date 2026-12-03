@@ -1,0 +1,65 @@
+﻿@using FreelanceHub.Common.Enums
+@model FreelanceHub.Web.ViewModels.Project.ProjectDetailsViewModel
+
+@{
+    ViewData["Title"] = "Project Details";
+}
+
+<h1>@Model.Title</h1>
+
+<div class="card mt-3">
+    <div class="card-body">
+
+        <span class="badge bg-secondary mb-3">
+            @Model.Status
+        </span>
+
+        <h4>Description</h4>
+
+        <p>@Model.Description</p>
+
+        <hr />
+
+        <p>
+            <strong>Category:</strong>
+            @Model.Category
+        </p>
+
+        <p>
+            <strong>Budget:</strong>
+            €@Model.Budget.ToString("F2")
+        </p>
+
+        <p>
+            <strong>Created on:</strong>
+            @Model.CreatedOn.ToString("dd.MM.yyyy")
+        </p>
+
+        <p>
+            <strong>Deadline:</strong>
+            @Model.Deadline.ToString("dd.MM.yyyy")
+        </p>
+
+        <a asp-action="MyProjects" class="btn btn-secondary">
+            Back
+        </a>
+
+        @if (Model.Status == ProjectStatus.Pending ||
+             Model.Status == ProjectStatus.Rejected)
+        {
+            <form asp-action="Delete"
+                  asp-route-id="@Model.Id"
+                  method="post"
+                  class="d-inline">
+
+                <button type="submit"
+                        class="btn btn-danger"
+                        onclick="return confirm('Delete this project?')">
+                    Delete
+                </button>
+
+            </form>
+        }
+
+    </div>
+</div>

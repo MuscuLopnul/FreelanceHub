@@ -84,6 +84,47 @@ namespace FreelanceHub.Web.Controllers
                 .GetMyProjectsAsync(userId);
 
             return View(projects);
+
         }
+        [HttpGet]
+        public async Task<IActionResult> Details(Guid id)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (userId == null)
+                return Challenge();
+
+            var project = await _projectService.GetDetailsAsync(id, userId);
+
+            if (project == null)
+                return NotFound();
+
+            return View(project);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(Guid id)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (userId == null)
+                return Challenge();
+
+            bool result = await _projectService.DeleteAsync(id, userId);
+
+            if (!result)
+            {
+                TempData["Error"] = "Could not delete project.";
+            }
+            else
+            {
+                TempData["Success"] = "Project deleted successfully.";
+            }
+
+            return RedirectToAction(nameof(MyProjects));
+        }
+
+
     }
 }

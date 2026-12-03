@@ -90,6 +90,51 @@ namespace FreelanceHub.Services.Core
                     Status = p.Status
                 })
                 .ToListAsync();
+
+
+        }
+
+        public async Task<ProjectDetailsViewModel?> GetDetailsAsync(
+          Guid id, string clientId)
+        {
+            return await _projectRepository.GetAllAttached()
+                .AsNoTracking()
+                .Where(p => p.Id == id &&
+                            p.ClientId == clientId &&
+                            !p.IsDeleted)
+                .Select(p => new ProjectDetailsViewModel
+                {
+                    Id = p.Id,
+                    Title = p.Title,
+                    Description = p.Description,
+                    Category = p.Category.Name,
+                    Budget = p.Budget,
+                    CreatedOn = p.CreatedOn,
+                    Deadline = p.Deadline,
+                    Status = p.Status
+                })
+                .FirstOrDefaultAsync();
+        }
+        public async Task<bool> DeleteAsync(Guid id, string clientId)
+        {
+            var project = await _projectRepository.GetAllAttached()
+                .FirstOrDefaultAsync(p =>
+                    p.Id == id &&
+                    p.ClientId == clientId &&
+                    !p.IsDeleted);
+
+            if (project == null)
+                return false;
+
+            if (project.Status != ProjectStatus.Pending &&
+                project.Status != ProjectStatus.Rejected)
+                return false;
+
+            project.IsDeleted = true;
+
+            await _projectRepository.SaveChangesAsync();
+
+            return true;
         }
     }
 }
