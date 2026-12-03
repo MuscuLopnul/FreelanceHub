@@ -6,39 +6,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - FreelanceHub</title>
 
-    <script type="importmap"></script>
-
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/FreelanceHub.Web.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
+    <header class="hub-header">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container hub-container">
 
-                <a class="navbar-brand"
+                <a class="hub-logo"
                    asp-area=""
                    asp-controller="Home"
                    asp-action="Index">
-                    FreelanceHub
+                    freelancehub<span>.</span>
                 </a>
 
                 <button class="navbar-toggler"
                         type="button"
                         data-bs-toggle="collapse"
-                        data-bs-target=".navbar-collapse"
+                        data-bs-target="#hubNavigation"
+                        aria-controls="hubNavigation"
                         aria-expanded="false"
                         aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <div class="collapse navbar-collapse" id="hubNavigation">
 
-                    <ul class="navbar-nav flex-grow-1">
-
+                    <ul class="navbar-nav me-auto hub-menu">
                         <li class="nav-item">
-                            <a class="nav-link text-dark"
+                            <a class="nav-link"
                                asp-area=""
                                asp-controller="Home"
                                asp-action="Index">
@@ -49,33 +47,23 @@
                         @if (User.IsInRole("Client"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark"
+                                <a class="nav-link"
                                    asp-area=""
                                    asp-controller="Project"
                                    asp-action="MyProjects">
                                     My Projects
                                 </a>
                             </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link text-dark"
-                                   asp-area=""
-                                   asp-controller="Project"
-                                   asp-action="Create">
-                                    Create Project
-                                </a>
-                            </li>
                         }
 
                         <li class="nav-item">
-                            <a class="nav-link text-dark"
+                            <a class="nav-link"
                                asp-area=""
                                asp-controller="Home"
                                asp-action="Privacy">
                                 Privacy
                             </a>
                         </li>
-
                     </ul>
 
                     <partial name="_LoginPartial" />
@@ -85,20 +73,45 @@
         </nav>
     </header>
 
-    <div class="container">
-        <main role="main" class="pb-3">
+    <main class="hub-main">
+        <div class="container hub-container">
             @RenderBody()
-        </main>
-    </div>
+        </div>
+    </main>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - FreelanceHub -
-            <a asp-area=""
-               asp-controller="Home"
-               asp-action="Privacy">
-                Privacy
-            </a>
+    <footer class="hub-footer">
+        <div class="container hub-container">
+
+            <div class="footer-content">
+                <div>
+                    <a class="hub-logo"
+                       asp-area=""
+                       asp-controller="Home"
+                       asp-action="Index">
+                        freelancehub<span>.</span>
+                    </a>
+
+                    <p class="footer-description">
+                        Independent work. Better together.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Index">Home</a>
+
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Privacy">Privacy</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 FreelanceHub</span>
+                <span>Built for independent work.</span>
+            </div>
+
         </div>
     </footer>
 

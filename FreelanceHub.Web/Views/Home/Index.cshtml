@@ -1,8 +1,200 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hub-hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            <span class="hero-dot"></span>
+            THE PLACE FOR INDEPENDENT WORK
+        </div>
+
+        <h1 class="hero-title">
+            Great work.<br />
+            Great people.<br />
+            <em>One platform.</em>
+        </h1>
+
+        <p class="hero-description">
+            Connect with talented freelancers, discover new
+            opportunities and bring your next idea to life.
+        </p>
+
+        <div class="hero-actions">
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                @if (User.IsInRole("Client"))
+                {
+                    <a asp-controller="Project"
+                       asp-action="Create"
+                       class="btn btn-primary">
+                        Create a project ↗
+                    </a>
+
+                    <a asp-controller="Project"
+                       asp-action="MyProjects"
+                       class="btn btn-outline-dark">
+                        My projects
+                    </a>
+                }
+                else
+                {
+                    <a asp-area="Identity"
+                       asp-page="/Account/Manage/Index"
+                       class="btn btn-primary">
+                        My account ↗
+                    </a>
+                }
+            }
+            else
+            {
+                <a asp-area="Identity"
+                   asp-page="/Account/Register"
+                   class="btn btn-primary">
+                    Get started ↗
+                </a>
+
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   class="btn btn-outline-dark">
+                    Sign in
+                </a>
+            }
+
+        </div>
+
+    </div>
+
+    <div class="hero-art">
+
+        <div class="hero-art-top">
+            <span>FREELANCEHUB®</span>
+            <span>EST. 2026</span>
+        </div>
+
+        <div class="art-circle circle-one"></div>
+        <div class="art-circle circle-two"></div>
+        <div class="art-circle circle-three"></div>
+
+        <div class="art-text">
+            Work<br />
+            without<br />
+            limits<span>.</span>
+        </div>
+
+        <div class="hero-art-bottom">
+            <span>CREATE. CONNECT. COLLABORATE.</span>
+            <span>↗</span>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="audience-section">
+
+    <div class="section-heading">
+        <span class="eyebrow">01 / THE COMMUNITY</span>
+        <h2>Built for both sides.</h2>
+        <p>Different goals. One place to get things done.</p>
+    </div>
+
+    <div class="audience-grid">
+
+        <article class="audience-card dark-card">
+
+            <span class="card-number">01 — CLIENTS</span>
+
+            <h3>Bring your<br />ideas to life.</h3>
+
+            <p>
+                Create projects, set your budget and connect
+                with people who can help.
+            </p>
+
+            @if (User.IsInRole("Client"))
+            {
+                <a asp-controller="Project"
+                   asp-action="Create"
+                   class="card-link">
+                    Post a project ↗
+                </a>
+            }
+            else if (User.Identity?.IsAuthenticated != true)
+            {
+                <a asp-area="Identity"
+                   asp-page="/Account/Register"
+                   class="card-link">
+                    Join as a client ↗
+                </a>
+            }
+
+        </article>
+
+        <article class="audience-card light-card">
+
+            <span class="card-number">02 — FREELANCERS</span>
+
+            <h3>Make your<br />skills matter.</h3>
+
+            <p>
+                Build your professional identity and discover
+                opportunities for independent work.
+            </p>
+
+            @if (User.Identity?.IsAuthenticated != true)
+            {
+                <a asp-area="Identity"
+                   asp-page="/Account/Register"
+                   class="card-link">
+                    Join as a freelancer ↗
+                </a>
+            }
+            else
+            {
+                <a asp-area="Identity"
+                   asp-page="/Account/Manage/Index"
+                   class="card-link">
+                    My account ↗
+                </a>
+            }
+
+        </article>
+
+    </div>
+
+</section>
+
+<section class="process-section">
+
+    <div class="section-heading">
+        <span class="eyebrow">02 / OUR CONCEPT</span>
+        <h2>Good work starts here.</h2>
+    </div>
+
+    <div class="process-grid">
+
+        <div class="process-item">
+            <span>01.</span>
+            <h4>Create an account</h4>
+            <p>Choose how you want to use FreelanceHub.</p>
+        </div>
+
+        <div class="process-item">
+            <span>02.</span>
+            <h4>Share your ideas</h4>
+            <p>Describe your project, goals and budget.</p>
+        </div>
+
+        <div class="process-item">
+            <span>03.</span>
+            <h4>Work together</h4>
+            <p>Our goal is to make collaboration simpler.</p>
+        </div>
+
+    </div>
+
+</section>
