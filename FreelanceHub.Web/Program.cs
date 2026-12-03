@@ -45,6 +45,31 @@ namespace FreelanceHub.Web
 
                 await DatabaseSeeder.SeedCategoriesAsync(context);
                 await DatabaseSeeder.SeedRolesAsync(roleManager);
+                if (app.Environment.IsDevelopment())
+                {
+                    var userManager = scope.ServiceProvider
+                        .GetRequiredService<UserManager<ApplicationUser>>();
+
+                    var adminEmail = app.Configuration["AdminEmail"];
+
+                    if (!string.IsNullOrEmpty(adminEmail))
+                    {
+                        var admin = await userManager.FindByEmailAsync(adminEmail);
+
+                        if (admin != null &&
+                            !await userManager.IsInRoleAsync(admin, "Administrator"))
+                        {
+                            var result = await userManager.AddToRoleAsync(
+                                admin, "Administrator");
+
+                            if (!result.Succeeded)
+                            {
+                                throw new InvalidOperationException(
+                                    "Could not assign administrator role.");
+                            }
+                        }
+                    }
+                }
             }
 
             if (!app.Environment.IsDevelopment())
