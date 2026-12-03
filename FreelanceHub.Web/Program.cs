@@ -3,6 +3,8 @@ using FreelanceHub.Data.Models;
 using FreelanceHub.Data.Seeding;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using FreelanceHub.Data.Repository;
+using FreelanceHub.Data.Repository.Contracts;
 
 namespace FreelanceHub.Web
 {
@@ -27,6 +29,9 @@ namespace FreelanceHub.Web
 
             builder.Services.AddControllersWithViews();
             builder.Services.AddRazorPages();
+            builder.Services.AddScoped(
+              typeof(IRepository<>),
+              typeof(BaseRepository<>));
 
             var app = builder.Build();
 
