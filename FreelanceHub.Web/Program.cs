@@ -1,10 +1,10 @@
 using FreelanceHub.Data;
 using FreelanceHub.Data.Models;
 using FreelanceHub.Data.Seeding;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using FreelanceHub.Data.Repository;
 using FreelanceHub.Data.Repository.Contracts;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace FreelanceHub.Web
 {
