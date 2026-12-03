@@ -26,4 +26,8 @@
     <ProjectReference Include="..\FreelanceHub.Web.ViewModels\FreelanceHub.Web.ViewModels.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Data\" />
+  </ItemGroup>
+
 </Project>
