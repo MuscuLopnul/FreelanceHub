@@ -1,0 +1,15 @@
+﻿using FreelanceHub.Web.ViewModels.Project;
+
+namespace FreelanceHub.Services.Core.Interfaces
+{
+    public interface IProjectService
+    {
+        Task<IEnumerable<CategoryViewModel>> GetCategoriesAsync();
+
+        Task<bool> CreateAsync(
+            ProjectFormViewModel model, string clientId);
+
+        Task<IEnumerable<ProjectViewModel>> GetMyProjectsAsync(
+            string clientId);
+    }
+}

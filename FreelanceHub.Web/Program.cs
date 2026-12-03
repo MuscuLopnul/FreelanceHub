@@ -5,6 +5,9 @@ using FreelanceHub.Data.Repository;
 using FreelanceHub.Data.Repository.Contracts;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using FreelanceHub.Services.Core;
+using FreelanceHub.Services.Core.Interfaces;
+
 
 namespace FreelanceHub.Web
 {
@@ -32,7 +35,7 @@ namespace FreelanceHub.Web
             builder.Services.AddScoped(
               typeof(IRepository<>),
               typeof(BaseRepository<>));
-
+            builder.Services.AddScoped<IProjectService, ProjectService>();
             var app = builder.Build();
 
             using (var scope = app.Services.CreateScope())

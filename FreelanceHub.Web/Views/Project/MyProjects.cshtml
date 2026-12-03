@@ -1,0 +1,55 @@
+﻿@model IEnumerable<FreelanceHub.Web.ViewModels.Project.ProjectViewModel>
+
+@{
+    ViewData["Title"] = "My Projects";
+}
+
+<h1>My Projects</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<a asp-action="Create" class="btn btn-primary mb-3">
+    Create Project
+</a>
+
+@if (!Model.Any())
+{
+    <p>You have not created any projects yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Budget</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var project in Model)
+                {
+                    <tr>
+                        <td>@project.Title</td>
+                        <td>@project.Category</td>
+                        <td>€@project.Budget.ToString("F2")</td>
+                        <td>@project.Deadline.ToString("dd.MM.yyyy")</td>
+                        <td>
+                            <span class="badge bg-secondary">
+                                @project.Status
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

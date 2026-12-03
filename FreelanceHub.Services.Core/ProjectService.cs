@@ -1,0 +1,95 @@
+﻿using FreelanceHub.Common.Enums;
+using FreelanceHub.Data.Models;
+using FreelanceHub.Data.Repository.Contracts;
+using FreelanceHub.Services.Core.Interfaces;
+using FreelanceHub.Web.ViewModels.Project;
+using Microsoft.EntityFrameworkCore;
+
+namespace FreelanceHub.Services.Core
+{
+    public class ProjectService : IProjectService
+    {
+        private readonly IRepository<Project> _projectRepository;
+        private readonly IRepository<Category> _categoryRepository;
+
+        public ProjectService(
+            IRepository<Project> projectRepository,
+            IRepository<Category> categoryRepository)
+        {
+            _projectRepository = projectRepository;
+            _categoryRepository = categoryRepository;
+        }
+
+        public async Task<IEnumerable<CategoryViewModel>> GetCategoriesAsync()
+        {
+            return await _categoryRepository.GetAllAttached()
+                .AsNoTracking()
+                .OrderBy(c => c.Name)
+                .Select(c => new CategoryViewModel
+                {
+                    Id = c.Id,
+                    Name = c.Name
+                })
+                .ToListAsync();
+        }
+
+        public async Task<bool> CreateAsync(
+            ProjectFormViewModel model, string clientId)
+        {
+            if (string.IsNullOrWhiteSpace(clientId))
+                return false;
+
+            if (!model.Deadline.HasValue ||
+                model.Deadline.Value.Date <= DateTime.Today)
+                return false;
+
+            if (model.Budget < 1 || model.Budget > 1000000)
+                return false;
+
+            bool categoryExists = await _categoryRepository
+                .GetAllAttached()
+                .AnyAsync(c => c.Id == model.CategoryId);
+
+            if (!categoryExists)
+                return false;
+
+            var project = new Project
+            {
+                Id = Guid.NewGuid(),
+                Title = model.Title.Trim(),
+                Description = model.Description.Trim(),
+                Budget = model.Budget,
+                Deadline = model.Deadline.Value.Date,
+                CreatedOn = DateTime.UtcNow,
+                CategoryId = model.CategoryId,
+                ClientId = clientId,
+                Status = ProjectStatus.Pending,
+                IsDeleted = false
+            };
+
+            await _projectRepository.AddAsync(project);
+            await _projectRepository.SaveChangesAsync();
+
+            return true;
+        }
+
+        public async Task<IEnumerable<ProjectViewModel>> GetMyProjectsAsync(
+            string clientId)
+        {
+            return await _projectRepository.GetAllAttached()
+                .AsNoTracking()
+                .Where(p => p.ClientId == clientId && !p.IsDeleted)
+                .OrderByDescending(p => p.CreatedOn)
+                .Select(p => new ProjectViewModel
+                {
+                    Id = p.Id,
+                    Title = p.Title,
+                    Category = p.Category.Name,
+                    Budget = p.Budget,
+                    Deadline = p.Deadline,
+                    Status = p.Status
+                })
+                .ToListAsync();
+        }
+    }
+}
