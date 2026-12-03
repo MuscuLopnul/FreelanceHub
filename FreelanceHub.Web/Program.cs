@@ -1,6 +1,6 @@
-
 using FreelanceHub.Data;
 using FreelanceHub.Data.Models;
+using FreelanceHub.Data.Seeding;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,7 +8,7 @@ namespace FreelanceHub.Web
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -29,6 +29,18 @@ namespace FreelanceHub.Web
             builder.Services.AddRazorPages();
 
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var context = scope.ServiceProvider
+                    .GetRequiredService<ApplicationDbContext>();
+
+                var roleManager = scope.ServiceProvider
+                    .GetRequiredService<RoleManager<IdentityRole>>();
+
+                await DatabaseSeeder.SeedCategoriesAsync(context);
+                await DatabaseSeeder.SeedRolesAsync(roleManager);
+            }
 
             if (!app.Environment.IsDevelopment())
             {
