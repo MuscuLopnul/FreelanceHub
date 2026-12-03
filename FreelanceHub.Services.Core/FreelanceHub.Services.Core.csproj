@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\FreelanceHub.Data\FreelanceHub.Data.csproj" />
+    <ProjectReference Include="..\FreelanceHub.Web.ViewModels\FreelanceHub.Web.ViewModels.csproj" />
+  </ItemGroup>
+
 </Project>

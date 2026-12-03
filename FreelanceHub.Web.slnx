@@ -1,3 +1,8 @@
 <Solution>
+  <Project Path="FreelanceHub.Common/FreelanceHub.Common.csproj" />
+  <Project Path="FreelanceHub.Data.Models/FreelanceHub.Data.Models.csproj" />
+  <Project Path="FreelanceHub.Data/FreelanceHub.Data.csproj" />
+  <Project Path="FreelanceHub.Services.Core/FreelanceHub.Services.Core.csproj" />
+  <Project Path="FreelanceHub.Web.ViewModels/FreelanceHub.Web.ViewModels.csproj" />
   <Project Path="FreelanceHub.Web/FreelanceHub.Web.csproj" />
 </Solution>
