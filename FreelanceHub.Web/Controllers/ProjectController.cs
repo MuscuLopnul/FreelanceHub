@@ -86,6 +86,7 @@ namespace FreelanceHub.Web.Controllers
             return View(projects);
 
         }
+
         [HttpGet]
         public async Task<IActionResult> Details(Guid id)
         {
@@ -124,7 +125,5 @@ namespace FreelanceHub.Web.Controllers
 
             return RedirectToAction(nameof(MyProjects));
         }
-
-
     }
 }

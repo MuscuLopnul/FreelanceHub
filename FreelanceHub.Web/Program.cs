@@ -74,13 +74,13 @@ namespace FreelanceHub.Web
                     }
                 }
             }
-
             if (!app.Environment.IsDevelopment())
             {
-                app.UseExceptionHandler("/Home/Error");
+                app.UseExceptionHandler("/Error/Index/500");
                 app.UseHsts();
             }
 
+            app.UseStatusCodePagesWithReExecute("/Error/Index/{0}");
             app.UseHttpsRedirection();
             app.UseStaticFiles();
 

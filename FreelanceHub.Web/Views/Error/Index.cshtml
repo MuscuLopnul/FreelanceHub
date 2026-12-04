@@ -1,0 +1,20 @@
+﻿@model int
+
+@{
+    ViewData["Title"] = "Error";
+}
+
+<section class="error-page">
+    <div class="error-code">@Model</div>
+
+    <h1>Request failed.</h1>
+
+    <p>We could not complete your request.</p>
+
+    <a asp-area=""
+       asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-primary">
+        Back to homepage
+    </a>
+</section>
