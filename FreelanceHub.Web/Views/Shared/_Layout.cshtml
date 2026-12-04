@@ -76,6 +76,17 @@
                                 </a>
                             </li>
                         }
+                        @if (User.IsInRole("Administrator"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area="Admin"
+                                   asp-controller="User"
+                                   asp-action="Index">
+                                    Admin Panel
+                                </a>
+                            </li>
+                        }
 
                         <li class="nav-item">
                             <a class="nav-link"

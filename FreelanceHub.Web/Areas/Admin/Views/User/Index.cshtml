@@ -1,0 +1,83 @@
+﻿@model IEnumerable<UserViewModel>
+
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<section class="catalog-header">
+    <span class="eyebrow">ADMIN PANEL</span>
+
+    <h1>Manage users.</h1>
+
+    <p>View registered users and manage their roles.</p>
+</section>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Roles</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.FirstName @user.LastName</td>
+
+                    <td>@user.Email</td>
+
+                    <td>
+                        @foreach (var role in user.Roles)
+                        {
+                            <span class="badge bg-dark">
+                                @role
+                            </span>
+                        }
+                    </td>
+
+                    <td>
+                        @if (!user.Roles.Contains("Administrator"))
+                        {
+                            @if (user.Roles.Contains("Manager"))
+                            {
+                                <form asp-action="RemoveManager"
+                                      asp-route-id="@user.Id"
+                                      method="post">
+
+                                    <button type="submit"
+                                            class="btn btn-outline-danger">
+                                        Remove Manager
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <form asp-action="AddManager"
+                                      asp-route-id="@user.Id"
+                                      method="post">
+
+                                    <button type="submit"
+                                            class="btn btn-primary">
+                                        Make Manager
+                                    </button>
+                                </form>
+                            }
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
