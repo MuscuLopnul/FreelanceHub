@@ -1,5 +1,4 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -62,6 +61,18 @@
                                    asp-controller="Project"
                                    asp-action="MyProjects">
                                     My Projects
+                                </a>
+                            </li>
+                        }
+
+                        @if (User.IsInRole("Manager") || User.IsInRole("Administrator"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area="Manager"
+                                   asp-controller="Project"
+                                   asp-action="Index">
+                                    Manager Panel
                                 </a>
                             </li>
                         }

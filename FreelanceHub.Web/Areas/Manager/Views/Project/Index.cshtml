@@ -1,0 +1,79 @@
+﻿@model IEnumerable<ProjectDetailsViewModel>
+
+@{
+    ViewData["Title"] = "Project Moderation";
+}
+
+<section class="catalog-header">
+    <span class="eyebrow">MANAGER PANEL</span>
+
+    <h1>Project moderation.</h1>
+
+    <p>Review projects before they are published.</p>
+</section>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="catalog-empty">
+        <h3>No pending projects.</h3>
+        <p>All projects have been reviewed.</p>
+    </div>
+}
+else
+{
+    @foreach (var project in Model)
+    {
+        <div class="card mb-4">
+            <div class="card-body">
+
+                <span class="eyebrow">@project.Category</span>
+
+                <h3 class="mt-3">@project.Title</h3>
+
+                <p>@project.Description</p>
+
+                <p>
+                    <strong>Budget:</strong>
+                    €@project.Budget.ToString("F2")
+                </p>
+
+                <p>
+                    <strong>Deadline:</strong>
+                    @project.Deadline.ToString("dd.MM.yyyy")
+                </p>
+
+                <div class="d-flex gap-2">
+
+                    <form asp-action="Approve"
+                          asp-route-id="@project.Id"
+                          method="post">
+
+                        <button type="submit" class="btn btn-primary">
+                            Approve
+                        </button>
+
+                    </form>
+
+                    <form asp-action="Reject"
+                          asp-route-id="@project.Id"
+                          method="post">
+
+                        <button type="submit" class="btn btn-outline-danger">
+                            Reject
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+    }
+}

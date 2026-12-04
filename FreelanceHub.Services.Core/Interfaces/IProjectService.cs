@@ -1,4 +1,5 @@
-﻿using FreelanceHub.Web.ViewModels.Project;
+﻿using FreelanceHub.Common.Enums;
+using FreelanceHub.Web.ViewModels.Project;
 
 namespace FreelanceHub.Services.Core.Interfaces
 {
@@ -15,7 +16,9 @@ namespace FreelanceHub.Services.Core.Interfaces
           Guid id, string clientId);
 
         Task<bool> DeleteAsync(Guid id, string clientId);
-        Task<ProjectCatalogViewModel> GetOpenProjectsAsync(
-         string? search, int? categoryId, int pageNumber);
+        Task<ProjectCatalogViewModel> GetOpenProjectsAsync(string? search, int? categoryId, int pageNumber);
+
+        Task<IEnumerable<ProjectDetailsViewModel>> GetPendingProjectsAsync();
+        Task<bool> ChangeStatusAsync(Guid id, ProjectStatus status);
     }
 }
