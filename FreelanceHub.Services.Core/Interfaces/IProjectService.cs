@@ -15,5 +15,7 @@ namespace FreelanceHub.Services.Core.Interfaces
           Guid id, string clientId);
 
         Task<bool> DeleteAsync(Guid id, string clientId);
+        Task<ProjectCatalogViewModel> GetOpenProjectsAsync(
+         string? search, int? categoryId, int pageNumber);
     }
 }

@@ -1,0 +1,127 @@
+﻿@model FreelanceHub.Web.ViewModels.Project.ProjectCatalogViewModel
+
+@{
+    ViewData["Title"] = "Browse Projects";
+}
+
+<section class="catalog-header">
+    <span class="eyebrow">FREELANCEHUB / MARKETPLACE</span>
+
+    <h1>Find your next project.</h1>
+
+    <p>Discover projects that match your skills and interests.</p>
+</section>
+
+<form asp-controller="Browse" asp-action="Index" method="get" class="catalog-search">
+
+    <input type="text"
+           name="search"
+           value="@Model.Search"
+           class="form-control"
+           placeholder="Search projects..." />
+
+    <select asp-for="CategoryId"
+            name="categoryId"
+            class="form-select">
+
+        <option value="">All categories</option>
+
+        @foreach (var category in Model.Categories)
+        {
+            <option value="@category.Id">@category.Name</option>
+        }
+
+    </select>
+
+    <button type="submit" class="btn btn-primary">
+        Search
+    </button>
+
+    <a asp-action="Index" class="btn btn-outline-dark">
+        Reset
+    </a>
+
+</form>
+
+@if (!Model.Projects.Any())
+{
+    <div class="catalog-empty">
+        <h3>No projects found.</h3>
+        <p>Try changing your search or category.</p>
+
+        <a asp-action="Index" class="btn btn-primary">
+            Clear filters
+        </a>
+    </div>
+}
+else
+{
+    <div class="catalog-grid">
+
+        @foreach (var project in Model.Projects)
+        {
+            <article class="project-card">
+
+                <span class="project-category">
+                    @project.Category
+                </span>
+
+                <h3>@project.Title</h3>
+
+                <div class="project-budget">
+                    €@project.Budget.ToString("F2")
+                </div>
+
+                <p class="project-deadline">
+                    Deadline: @project.Deadline.ToString("dd.MM.yyyy")
+                </p>
+
+                <span class="badge bg-secondary">
+                    @project.Status
+                </span>
+
+            </article>
+        }
+
+    </div>
+}
+
+@if (Model.TotalPages > 1)
+{
+    <div class="catalog-pagination">
+
+        @if (Model.PageNumber > 1)
+        {
+            <a asp-action="Index"
+               asp-route-search="@Model.Search"
+               asp-route-categoryId="@Model.CategoryId"
+               asp-route-pageNumber="@(Model.PageNumber - 1)"
+               class="btn btn-outline-dark">
+                Previous
+            </a>
+        }
+
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <a asp-action="Index"
+               asp-route-search="@Model.Search"
+               asp-route-categoryId="@Model.CategoryId"
+               asp-route-pageNumber="@i"
+               class="btn @(i == Model.PageNumber ? "btn-primary" : "btn-outline-dark")">
+                @i
+            </a>
+        }
+
+        @if (Model.PageNumber < Model.TotalPages)
+        {
+            <a asp-action="Index"
+               asp-route-search="@Model.Search"
+               asp-route-categoryId="@Model.CategoryId"
+               asp-route-pageNumber="@(Model.PageNumber + 1)"
+               class="btn btn-outline-dark">
+                Next
+            </a>
+        }
+
+    </div>
+}

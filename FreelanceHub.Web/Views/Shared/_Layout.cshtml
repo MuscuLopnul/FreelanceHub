@@ -35,12 +35,22 @@
                 <div class="collapse navbar-collapse" id="hubNavigation">
 
                     <ul class="navbar-nav me-auto hub-menu">
+
                         <li class="nav-item">
                             <a class="nav-link"
                                asp-area=""
                                asp-controller="Home"
                                asp-action="Index">
                                 Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Browse"
+                               asp-action="Index">
+                                Browse Projects
                             </a>
                         </li>
 
@@ -64,6 +74,7 @@
                                 Privacy
                             </a>
                         </li>
+
                     </ul>
 
                     <partial name="_LoginPartial" />
@@ -99,11 +110,21 @@
                 <div class="footer-links">
                     <a asp-area=""
                        asp-controller="Home"
-                       asp-action="Index">Home</a>
+                       asp-action="Index">
+                        Home
+                    </a>
+
+                    <a asp-area=""
+                       asp-controller="Browse"
+                       asp-action="Index">
+                        Browse Projects
+                    </a>
 
                     <a asp-area=""
                        asp-controller="Home"
-                       asp-action="Privacy">Privacy</a>
+                       asp-action="Privacy">
+                        Privacy
+                    </a>
                 </div>
             </div>
 

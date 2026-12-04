@@ -661,3 +661,109 @@ textarea.form-control {
     max-width: 450px;
     margin-bottom: 30px;
 }
+
+.catalog-header {
+    padding: 45px 0 25px;
+}
+
+    .catalog-header h1 {
+        font-size: clamp(36px, 5vw, 65px);
+        margin: 20px 0;
+    }
+
+    .catalog-header p {
+        color: #777777;
+        font-size: 16px;
+    }
+
+.catalog-search {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0 35px;
+}
+
+    .catalog-search .form-control {
+        flex: 2;
+    }
+
+    .catalog-search .form-select {
+        flex: 1;
+    }
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.project-card {
+    border: 1px solid #dddddd;
+    border-radius: 16px;
+    padding: 28px;
+    transition: 0.2s ease;
+}
+
+    .project-card:hover {
+        border-color: #111111;
+        transform: translateY(-4px);
+    }
+
+.project-category {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #777777;
+}
+
+.project-card h3 {
+    font-size: 25px;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+.project-budget {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.project-deadline {
+    font-size: 13px;
+    color: #777777;
+    margin: 15px 0;
+}
+
+.catalog-empty {
+    padding: 80px 20px;
+    text-align: center;
+    background: #f5f5f5;
+    border-radius: 16px;
+}
+
+    .catalog-empty p {
+        color: #777777;
+    }
+
+.catalog-pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+@media (max-width: 991px) {
+    .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .catalog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-search {
+        flex-direction: column;
+    }
+}

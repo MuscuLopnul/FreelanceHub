@@ -136,5 +136,69 @@ namespace FreelanceHub.Services.Core
 
             return true;
         }
+        public async Task<ProjectCatalogViewModel> GetOpenProjectsAsync(
+         string? search, int? categoryId, int pageNumber)
+        {
+            int pageSize = 6;
+
+            var query = _projectRepository.GetAllAttached()
+                .AsNoTracking()
+                .Where(p => !p.IsDeleted && p.Status == ProjectStatus.Open);
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                query = query.Where(p => p.Title.Contains(search));
+            }
+
+            if (categoryId.HasValue)
+            {
+                query = query.Where(p => p.CategoryId == categoryId.Value);
+            }
+
+            int totalProjects = await query.CountAsync();
+
+            int totalPages = (int)Math.Ceiling(totalProjects / (double)pageSize);
+
+            if (totalPages == 0)
+            {
+                totalPages = 1;
+            }
+
+            if (pageNumber < 1)
+            {
+                pageNumber = 1;
+            }
+
+            if (pageNumber > totalPages)
+            {
+                pageNumber = totalPages;
+            }
+
+            var projects = await query
+                .OrderByDescending(p => p.CreatedOn)
+                .ThenBy(p => p.Id)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .Select(p => new ProjectViewModel
+                {
+                    Id = p.Id,
+                    Title = p.Title,
+                    Category = p.Category.Name,
+                    Budget = p.Budget,
+                    Deadline = p.Deadline,
+                    Status = p.Status
+                })
+                .ToListAsync();
+
+            return new ProjectCatalogViewModel
+            {
+                Search = search,
+                CategoryId = categoryId,
+                PageNumber = pageNumber,
+                TotalPages = totalPages,
+                Projects = projects,
+                Categories = await GetCategoriesAsync()
+            };
+        }
     }
 }
