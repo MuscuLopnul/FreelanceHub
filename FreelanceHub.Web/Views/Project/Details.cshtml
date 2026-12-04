@@ -47,6 +47,12 @@
         @if (Model.Status == ProjectStatus.Pending ||
              Model.Status == ProjectStatus.Rejected)
         {
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-primary">
+                Edit Project
+            </a>
+
             <form asp-action="Delete"
                   asp-route-id="@Model.Id"
                   method="post"

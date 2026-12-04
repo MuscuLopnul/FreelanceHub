@@ -20,5 +20,8 @@ namespace FreelanceHub.Services.Core.Interfaces
 
         Task<IEnumerable<ProjectDetailsViewModel>> GetPendingProjectsAsync();
         Task<bool> ChangeStatusAsync(Guid id, ProjectStatus status);
+
+        Task<ProjectFormViewModel?> GetForEditAsync(Guid id, string clientId);
+        Task<bool> EditAsync(Guid id, ProjectFormViewModel model, string clientId);
     }
 }

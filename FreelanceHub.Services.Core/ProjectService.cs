@@ -247,5 +247,79 @@ namespace FreelanceHub.Services.Core
 
             return true;
         }
+
+        public async Task<ProjectFormViewModel?> GetForEditAsync(Guid id, string clientId)
+        {
+            var project = await _projectRepository.GetAllAttached()
+                .FirstOrDefaultAsync(p => p.Id == id && p.ClientId == clientId && !p.IsDeleted);
+
+            if (project == null)
+            {
+                return null;
+            }
+
+            if (project.Status != ProjectStatus.Pending &&
+                project.Status != ProjectStatus.Rejected)
+            {
+                return null;
+            }
+
+            return new ProjectFormViewModel
+            {
+                Title = project.Title,
+                Description = project.Description,
+                Budget = project.Budget,
+                Deadline = project.Deadline,
+                CategoryId = project.CategoryId,
+                Categories = await GetCategoriesAsync()
+            };
+        }
+
+        public async Task<bool> EditAsync(
+            Guid id, ProjectFormViewModel model, string clientId)
+        {
+            var project = await _projectRepository.GetAllAttached()
+                .FirstOrDefaultAsync(p => p.Id == id && p.ClientId == clientId && !p.IsDeleted);
+
+            if (project == null)
+            {
+                return false;
+            }
+
+            if (project.Status != ProjectStatus.Pending &&
+                project.Status != ProjectStatus.Rejected)
+            {
+                return false;
+            }
+
+            if (!model.Deadline.HasValue || model.Deadline.Value.Date <= DateTime.Today)
+            {
+                return false;
+            }
+
+            if (model.Budget < 1 || model.Budget > 1000000)
+            {
+                return false;
+            }
+
+            bool categoryExists = await _categoryRepository.GetAllAttached()
+                .AnyAsync(c => c.Id == model.CategoryId);
+
+            if (!categoryExists)
+            {
+                return false;
+            }
+
+            project.Title = model.Title.Trim();
+            project.Description = model.Description.Trim();
+            project.Budget = model.Budget;
+            project.Deadline = model.Deadline.Value.Date;
+            project.CategoryId = model.CategoryId;
+            project.Status = ProjectStatus.Pending;
+
+            await _projectRepository.SaveChangesAsync();
+
+            return true;
+        }
     }
 }

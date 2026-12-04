@@ -125,5 +125,66 @@ namespace FreelanceHub.Web.Controllers
 
             return RedirectToAction(nameof(MyProjects));
         }
+        [HttpGet]
+        public async Task<IActionResult> Edit(Guid id)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (userId == null)
+            {
+                return Challenge();
+            }
+
+            var model = await _projectService.GetForEditAsync(id, userId);
+
+            if (model == null)
+            {
+                return NotFound();
+            }
+
+            ViewData["ProjectId"] = id;
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(
+            Guid id, ProjectFormViewModel model)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (userId == null)
+            {
+                return Challenge();
+            }
+
+            if (model.Deadline.HasValue &&
+                model.Deadline.Value.Date <= DateTime.Today)
+            {
+                ModelState.AddModelError(
+                    nameof(model.Deadline),
+                    "Deadline must be in the future.");
+            }
+
+            if (ModelState.IsValid)
+            {
+                bool result = await _projectService.EditAsync(id, model, userId);
+
+                if (result)
+                {
+                    TempData["Success"] = "Project updated successfully.";
+
+                    return RedirectToAction(nameof(MyProjects));
+                }
+
+                ModelState.AddModelError(
+                    string.Empty, "Could not update project.");
+            }
+
+            model.Categories = await _projectService.GetCategoriesAsync();
+            ViewData["ProjectId"] = id;
+
+            return View(model);
+        }
     }
 }
