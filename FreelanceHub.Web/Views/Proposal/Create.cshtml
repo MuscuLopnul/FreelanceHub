@@ -1,0 +1,68 @@
+﻿@model FreelanceHub.Web.ViewModels.Proposal.ProposalFormViewModel
+
+@{
+    ViewData["Title"] = "Send Proposal";
+}
+
+<section class="catalog-header">
+    <span class="eyebrow">FREELANCEHUB / PROPOSALS</span>
+
+    <h1>Send a proposal.</h1>
+
+    <p>@ViewData["ProjectTitle"]</p>
+</section>
+
+<div class="card">
+    <div class="card-body">
+
+        <form asp-action="Create"
+              asp-route-id="@(ViewData["ProjectId"])"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Message" class="form-label">
+                    Your proposal
+                </label>
+
+                <textarea asp-for="Message"
+                          class="form-control"
+                          rows="6"
+                          placeholder="Describe how you can help..."></textarea>
+
+                <span asp-validation-for="Message"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Price" class="form-label">
+                    Your price (€)
+                </label>
+
+                <input asp-for="Price" class="form-control" />
+
+                <span asp-validation-for="Price"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Send Proposal
+            </button>
+
+            <a asp-controller="Browse"
+               asp-action="Details"
+               asp-route-id="@(ViewData["ProjectId"])"
+               class="btn btn-outline-dark">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

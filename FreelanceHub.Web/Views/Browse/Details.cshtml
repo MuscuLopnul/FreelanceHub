@@ -1,0 +1,53 @@
+﻿@model FreelanceHub.Web.ViewModels.Project.ProjectDetailsViewModel
+
+@{
+    ViewData["Title"] = "Project Details";
+}
+
+<section class="catalog-header">
+    <span class="eyebrow">@Model.Category</span>
+
+    <h1>@Model.Title</h1>
+</section>
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+<div class="card">
+    <div class="card-body">
+
+        <h4>Description</h4>
+
+        <p>@Model.Description</p>
+
+        <hr />
+
+        <p>
+            <strong>Budget:</strong>
+            €@Model.Budget.ToString("F2")
+        </p>
+
+        <p>
+            <strong>Deadline:</strong>
+            @Model.Deadline.ToString("dd.MM.yyyy")
+        </p>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Back
+        </a>
+
+        @if (User.IsInRole("Freelancer") &&
+             Model.Deadline.Date >= DateTime.Today)
+        {
+            <a asp-controller="Proposal"
+               asp-action="Create"
+               asp-route-id="@Model.Id"
+               class="btn btn-primary">
+                Send Proposal
+            </a>
+        }
+
+    </div>
+</div>

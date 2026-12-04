@@ -321,5 +321,23 @@ namespace FreelanceHub.Services.Core
 
             return true;
         }
+        public async Task<ProjectDetailsViewModel?> GetOpenProjectDetailsAsync(Guid id)
+        {
+            return await _projectRepository.GetAllAttached()
+                .AsNoTracking()
+                .Where(p => p.Id == id && p.Status == ProjectStatus.Open && !p.IsDeleted)
+                .Select(p => new ProjectDetailsViewModel
+                {
+                    Id = p.Id,
+                    Title = p.Title,
+                    Description = p.Description,
+                    Category = p.Category.Name,
+                    Budget = p.Budget,
+                    CreatedOn = p.CreatedOn,
+                    Deadline = p.Deadline,
+                    Status = p.Status
+                })
+                .FirstOrDefaultAsync();
+        }
     }
 }

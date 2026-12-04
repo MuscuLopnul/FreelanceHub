@@ -22,5 +22,18 @@ namespace FreelanceHub.Web.Controllers
 
             return View(model);
         }
+        [HttpGet]
+        public async Task<IActionResult> Details(Guid id)
+        {
+            var project = await _projectService
+                .GetOpenProjectDetailsAsync(id);
+
+            if (project == null)
+            {
+                return NotFound();
+            }
+
+            return View(project);
+        }
     }
 }

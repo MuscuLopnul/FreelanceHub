@@ -80,6 +80,14 @@ else
                     @project.Status
                 </span>
 
+                <div class="mt-3">
+                    <a asp-action="Details"
+                       asp-route-id="@project.Id"
+                       class="btn btn-primary">
+                        View Project
+                    </a>
+                </div>
+
             </article>
         }
 

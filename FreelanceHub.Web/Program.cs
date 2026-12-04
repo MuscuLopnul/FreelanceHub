@@ -36,7 +36,9 @@ namespace FreelanceHub.Web
               typeof(IRepository<>),
               typeof(BaseRepository<>));
             builder.Services.AddScoped<IProjectService, ProjectService>();
-      
+            builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IProposalService, ProposalService>();
+
             builder.Services.AddScoped<IUserService, UserService>();
             var app = builder.Build();
 
