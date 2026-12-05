@@ -125,6 +125,32 @@ namespace FreelanceHub.Web.Controllers
 
             return RedirectToAction(nameof(MyProjects));
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Complete(Guid id)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (userId == null)
+            {
+                return Challenge();
+            }
+
+            bool result = await _projectService.CompleteAsync(id, userId);
+
+            if (result)
+            {
+                TempData["Success"] = "Project marked as completed.";
+            }
+            else
+            {
+                TempData["Error"] = "Could not complete this project.";
+            }
+
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
         [HttpGet]
         public async Task<IActionResult> Edit(Guid id)
         {

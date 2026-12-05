@@ -339,5 +339,27 @@ namespace FreelanceHub.Services.Core
                 })
                 .FirstOrDefaultAsync();
         }
+
+        public async Task<bool> CompleteAsync(Guid id, string clientId)
+        {
+            var project = await _projectRepository.GetAllAttached()
+                .FirstOrDefaultAsync(p => p.Id == id && p.ClientId == clientId && !p.IsDeleted);
+
+            if (project == null)
+            {
+                return false;
+            }
+
+            if (project.Status != ProjectStatus.InProgress)
+            {
+                return false;
+            }
+
+            project.Status = ProjectStatus.Completed;
+
+            await _projectRepository.SaveChangesAsync();
+
+            return true;
+        }
     }
 }

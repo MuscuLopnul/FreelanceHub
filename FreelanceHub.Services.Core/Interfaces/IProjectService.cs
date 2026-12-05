@@ -24,5 +24,6 @@ namespace FreelanceHub.Services.Core.Interfaces
         Task<ProjectFormViewModel?> GetForEditAsync(Guid id, string clientId);
         Task<bool> EditAsync(Guid id, ProjectFormViewModel model, string clientId);
         Task<ProjectDetailsViewModel?> GetOpenProjectDetailsAsync(Guid id);
+        Task<bool> CompleteAsync(Guid id, string clientId);
     }
 }

@@ -7,6 +7,20 @@
 
 <h1>@Model.Title</h1>
 
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
 <div class="card mt-3">
     <div class="card-body">
 
@@ -49,6 +63,15 @@
             <a asp-controller="Proposal" asp-action="ForProject" asp-route-id="@Model.Id" class="btn btn-primary">
                 View Proposals
             </a>
+        }
+
+        @if (Model.Status == ProjectStatus.InProgress)
+        {
+            <form asp-action="Complete" asp-route-id="@Model.Id" method="post" class="d-inline">
+                <button type="submit" class="btn btn-success" onclick="return confirm('Mark this project as completed?')">
+                    Complete
+                </button>
+            </form>
         }
 
         @if (Model.Status == ProjectStatus.Pending || Model.Status == ProjectStatus.Rejected)
