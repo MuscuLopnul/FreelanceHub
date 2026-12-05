@@ -9,12 +9,21 @@
 
     <h1>@Model.Title</h1>
 </section>
+
 @if (TempData["Success"] != null)
 {
     <div class="alert alert-success">
         @TempData["Success"]
     </div>
 }
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
 <div class="card">
     <div class="card-body">
 
@@ -38,13 +47,9 @@
             Back
         </a>
 
-        @if (User.IsInRole("Freelancer") &&
-             Model.Deadline.Date >= DateTime.Today)
+        @if (User.IsInRole("Freelancer") && Model.Deadline.Date >= DateTime.Today)
         {
-            <a asp-controller="Proposal"
-               asp-action="Create"
-               asp-route-id="@Model.Id"
-               class="btn btn-primary">
+            <a asp-controller="Proposal" asp-action="Create" asp-route-id="@Model.Id" class="btn btn-primary">
                 Send Proposal
             </a>
         }

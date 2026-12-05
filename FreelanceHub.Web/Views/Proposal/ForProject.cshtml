@@ -1,0 +1,84 @@
+﻿@using FreelanceHub.Common.Enums
+@model FreelanceHub.Web.ViewModels.Proposal.ProjectProposalsViewModel
+
+@{
+    ViewData["Title"] = "Proposals";
+}
+
+<section class="catalog-header">
+    <span class="eyebrow">FREELANCEHUB / PROPOSALS</span>
+
+    <h1>Proposals</h1>
+
+    <p>@Model.ProjectTitle</p>
+</section>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<p>
+    <strong>Project status:</strong>
+    <span class="badge bg-secondary">@Model.Status</span>
+</p>
+
+@if (!Model.Proposals.Any())
+{
+    <p>There are no proposals for this project yet.</p>
+}
+else
+{
+    foreach (var proposal in Model.Proposals)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between">
+                    <h5>@proposal.FreelancerName</h5>
+
+                    <span class="badge bg-secondary">@proposal.Status</span>
+                </div>
+
+                <p style="white-space: pre-line">@proposal.Message</p>
+
+                <p>
+                    <strong>Price:</strong>
+                    €@proposal.Price.ToString("F2")
+                </p>
+
+                <p class="text-muted">
+                    Sent on @proposal.CreatedOn.ToString("dd.MM.yyyy")
+                </p>
+
+                @if (Model.Status == ProjectStatus.Open && proposal.Status == ProposalStatus.Pending)
+                {
+                    <form asp-action="Accept" asp-route-id="@proposal.Id" asp-route-projectId="@Model.ProjectId" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-success" onclick="return confirm('Accept this proposal? Other proposals will be rejected.')">
+                            Accept
+                        </button>
+                    </form>
+
+                    <form asp-action="Reject" asp-route-id="@proposal.Id" asp-route-projectId="@Model.ProjectId" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-danger">
+                            Reject
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+    }
+}
+
+<a asp-controller="Project" asp-action="Details" asp-route-id="@Model.ProjectId" class="btn btn-secondary">
+    Back to project
+</a>

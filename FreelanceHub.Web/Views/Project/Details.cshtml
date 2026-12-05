@@ -44,26 +44,23 @@
             Back
         </a>
 
-        @if (Model.Status == ProjectStatus.Pending ||
-             Model.Status == ProjectStatus.Rejected)
+        @if (Model.Status != ProjectStatus.Pending && Model.Status != ProjectStatus.Rejected)
         {
-            <a asp-action="Edit"
-               asp-route-id="@Model.Id"
-               class="btn btn-primary">
+            <a asp-controller="Proposal" asp-action="ForProject" asp-route-id="@Model.Id" class="btn btn-primary">
+                View Proposals
+            </a>
+        }
+
+        @if (Model.Status == ProjectStatus.Pending || Model.Status == ProjectStatus.Rejected)
+        {
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
                 Edit Project
             </a>
 
-            <form asp-action="Delete"
-                  asp-route-id="@Model.Id"
-                  method="post"
-                  class="d-inline">
-
-                <button type="submit"
-                        class="btn btn-danger"
-                        onclick="return confirm('Delete this project?')">
+            <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-inline">
+                <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this project?')">
                     Delete
                 </button>
-
             </form>
         }
 
