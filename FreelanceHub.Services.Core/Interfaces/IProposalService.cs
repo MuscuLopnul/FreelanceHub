@@ -8,5 +8,14 @@ namespace FreelanceHub.Services.Core.Interfaces
             Guid projectId,
             ProposalFormViewModel model,
             string freelancerId);
+
+        Task<bool> HasProposalAsync(Guid projectId, string freelancerId);
+
+        Task<ProjectProposalsViewModel?> GetForProjectAsync(
+            Guid projectId, string clientId);
+
+        Task<bool> AcceptAsync(Guid proposalId, string clientId);
+
+        Task<bool> RejectAsync(Guid proposalId, string clientId);
     }
 }

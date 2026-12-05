@@ -37,15 +37,18 @@ namespace FreelanceHub.Services.Core
             {
                 return false;
             }
+
             if (project.ClientId == freelancerId ||
                 project.Deadline.Date < DateTime.Today)
             {
                 return false;
             }
+
             if (model.Price < 1 || model.Price > 1000000)
             {
                 return false;
             }
+
             if (string.IsNullOrWhiteSpace(model.Message) ||
                 model.Message.Trim().Length < 10 ||
                 model.Message.Length > 2000)
@@ -53,8 +56,7 @@ namespace FreelanceHub.Services.Core
                 return false;
             }
 
-            bool exists = await _proposalRepository.GetAllAttached()
-                .AnyAsync(p => p.ProjectId == projectId && p.FreelancerId == freelancerId);
+            bool exists = await HasProposalAsync(projectId, freelancerId);
 
             if (exists)
             {
@@ -73,6 +75,131 @@ namespace FreelanceHub.Services.Core
             };
 
             await _proposalRepository.AddAsync(proposal);
+            await _proposalRepository.SaveChangesAsync();
+
+            return true;
+        }
+
+        public async Task<bool> HasProposalAsync(
+            Guid projectId, string freelancerId)
+        {
+            return await _proposalRepository.GetAllAttached()
+                .AnyAsync(p => p.ProjectId == projectId && p.FreelancerId == freelancerId);
+        }
+
+        public async Task<ProjectProposalsViewModel?> GetForProjectAsync(
+            Guid projectId, string clientId)
+        {
+            var project = await _projectRepository.GetAllAttached()
+                .AsNoTracking()
+                .FirstOrDefaultAsync(p => p.Id == projectId && p.ClientId == clientId && !p.IsDeleted);
+
+            if (project == null)
+            {
+                return null;
+            }
+
+            var proposals = await _proposalRepository.GetAllAttached()
+                .AsNoTracking()
+                .Where(p => p.ProjectId == projectId)
+                .OrderByDescending(p => p.CreatedOn)
+                .Select(p => new ProposalViewModel
+                {
+                    Id = p.Id,
+                    FreelancerName = p.Freelancer.FirstName + " " + p.Freelancer.LastName,
+                    Message = p.Message,
+                    Price = p.Price,
+                    CreatedOn = p.CreatedOn,
+                    Status = p.Status
+                })
+                .ToListAsync();
+
+            return new ProjectProposalsViewModel
+            {
+                ProjectId = project.Id,
+                ProjectTitle = project.Title,
+                Status = project.Status,
+                Proposals = proposals
+            };
+        }
+
+        public async Task<bool> AcceptAsync(Guid proposalId, string clientId)
+        {
+            var proposal = await _proposalRepository.GetAllAttached()
+                .Include(p => p.Project)
+                .FirstOrDefaultAsync(p => p.Id == proposalId);
+
+            if (proposal == null)
+            {
+                return false;
+            }
+
+            var project = proposal.Project;
+
+            if (project.ClientId != clientId || project.IsDeleted)
+            {
+                return false;
+            }
+
+            if (project.Status != ProjectStatus.Open)
+            {
+                return false;
+            }
+
+            if (proposal.Status != ProposalStatus.Pending)
+            {
+                return false;
+            }
+
+            var otherProposals = await _proposalRepository.GetAllAttached()
+                .Where(p => p.ProjectId == project.Id &&
+                            p.Id != proposal.Id &&
+                            p.Status == ProposalStatus.Pending)
+                .ToListAsync();
+
+            foreach (var other in otherProposals)
+            {
+                other.Status = ProposalStatus.Rejected;
+            }
+
+            proposal.Status = ProposalStatus.Accepted;
+            project.FreelancerId = proposal.FreelancerId;
+            project.Status = ProjectStatus.InProgress;
+
+            await _proposalRepository.SaveChangesAsync();
+
+            return true;
+        }
+
+        public async Task<bool> RejectAsync(Guid proposalId, string clientId)
+        {
+            var proposal = await _proposalRepository.GetAllAttached()
+                .Include(p => p.Project)
+                .FirstOrDefaultAsync(p => p.Id == proposalId);
+
+            if (proposal == null)
+            {
+                return false;
+            }
+
+            if (proposal.Project.ClientId != clientId ||
+                proposal.Project.IsDeleted)
+            {
+                return false;
+            }
+
+            if (proposal.Project.Status != ProjectStatus.Open)
+            {
+                return false;
+            }
+
+            if (proposal.Status != ProposalStatus.Pending)
+            {
+                return false;
+            }
+
+            proposal.Status = ProposalStatus.Rejected;
+
             await _proposalRepository.SaveChangesAsync();
 
             return true;
