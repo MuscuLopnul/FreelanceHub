@@ -74,6 +74,13 @@
             </form>
         }
 
+        @if (Model.Status == ProjectStatus.Completed)
+        {
+            <a asp-controller="Review" asp-action="Create" asp-route-id="@Model.Id" class="btn btn-warning">
+                Leave Review
+            </a>
+        }
+
         @if (Model.Status == ProjectStatus.Pending || Model.Status == ProjectStatus.Rejected)
         {
             <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">

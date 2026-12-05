@@ -7,8 +7,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using FreelanceHub.Services.Core;
 using FreelanceHub.Services.Core.Interfaces;
-
-
 namespace FreelanceHub.Web
 {
     public class Program
@@ -38,8 +36,8 @@ namespace FreelanceHub.Web
             builder.Services.AddScoped<IProjectService, ProjectService>();
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IProposalService, ProposalService>();
+            builder.Services.AddScoped<IReviewService, ReviewService>();
 
-            builder.Services.AddScoped<IUserService, UserService>();
             var app = builder.Build();
 
             using (var scope = app.Services.CreateScope())
