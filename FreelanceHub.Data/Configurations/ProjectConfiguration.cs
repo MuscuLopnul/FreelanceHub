@@ -16,6 +16,11 @@ namespace FreelanceHub.Data.Configurations
                 .HasForeignKey(p => p.ClientId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            builder.HasOne(p => p.Freelancer)
+                .WithMany()
+                .HasForeignKey(p => p.FreelancerId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.HasOne(p => p.Category)
                 .WithMany(c => c.Projects)
                 .HasForeignKey(p => p.CategoryId)

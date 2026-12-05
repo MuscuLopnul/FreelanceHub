@@ -35,5 +35,9 @@ namespace FreelanceHub.Data.Models
         public string ClientId { get; set; } = string.Empty;
 
         public ApplicationUser Client { get; set; } = null!;
+       
+        public string? FreelancerId { get; set; }
+
+        public ApplicationUser? Freelancer { get; set; }
     }
 }
