@@ -335,7 +335,8 @@ namespace FreelanceHub.Services.Core
                     Budget = p.Budget,
                     CreatedOn = p.CreatedOn,
                     Deadline = p.Deadline,
-                    Status = p.Status
+                    Status = p.Status,
+                    ClientId = p.ClientId.ToString()
                 })
                 .FirstOrDefaultAsync();
         }

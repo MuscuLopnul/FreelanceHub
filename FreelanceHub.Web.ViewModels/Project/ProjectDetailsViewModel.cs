@@ -14,6 +14,8 @@ namespace FreelanceHub.Web.ViewModels.Project
 
         public decimal Budget { get; set; }
 
+        public string ClientId { get; set; }
+
         public DateTime CreatedOn { get; set; }
 
         public DateTime Deadline { get; set; }

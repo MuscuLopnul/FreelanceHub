@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/FreelanceHub.Web.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/chatbox.css" asp-append-version="true" />
 </head>
 <body>
     <header class="hub-header">
@@ -157,6 +158,22 @@
 
         </div>
     </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <partial name="_ChatBox" />
+        <script>
+            const currentUserId = @Html.Raw(
+                            System.Text.Json.JsonSerializer.Serialize(
+                            User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
+                            ));
+
+            const isClient = @User.IsInRole("Client").ToString().ToLower();
+        </script>
+
+        <script src="~/js/chatbox.js"></script>
+    }
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

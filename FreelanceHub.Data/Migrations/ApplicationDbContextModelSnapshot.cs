@@ -121,6 +121,30 @@ namespace FreelanceHub.Data.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("FreelanceHub.Data.Models.Chat.ChatSession", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClientId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FreelancerId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ChatSessions");
+                });
+
             modelBuilder.Entity("FreelanceHub.Data.Models.FreelancerProfile", b =>
                 {
                     b.Property<Guid>("Id")

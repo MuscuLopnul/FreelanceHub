@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Chat/">
+    <Project Path="FreelanceHub.Chat/FreelanceHub.Chat/FreelanceHub.Chat.csproj" Id="a1a9b5ec-c04a-48a1-8765-1cdd0fd13c1f" />
+  </Folder>
   <Folder Name="/Data/">
     <Project Path="FreelanceHub.Data.Models/FreelanceHub.Data.Models.csproj" />
     <Project Path="FreelanceHub.Data/FreelanceHub.Data.csproj" />

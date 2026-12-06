@@ -52,6 +52,10 @@
             <a asp-controller="Proposal" asp-action="Create" asp-route-id="@Model.Id" class="btn btn-primary">
                 Send Proposal
             </a>
+
+            <button id="requestChatBtn" class="btn btn-primary" onclick="requestChat('@Model.ClientId')">
+                Request Chat
+            </button>
         }
 
     </div>

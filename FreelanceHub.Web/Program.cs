@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using FreelanceHub.Services.Core;
 using FreelanceHub.Services.Core.Interfaces;
+using FreelanceHub.Chat;
 namespace FreelanceHub.Web
 {
     public class Program
@@ -37,6 +38,10 @@ namespace FreelanceHub.Web
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IProposalService, ProposalService>();
             builder.Services.AddScoped<IReviewService, ReviewService>();
+            builder.Services.AddSignalR(options =>
+            {
+                options.EnableDetailedErrors = true;
+            });
 
             var app = builder.Build();
 
@@ -100,6 +105,7 @@ namespace FreelanceHub.Web
                 pattern: "{controller=Home}/{action=Index}/{id?}");
 
             app.MapRazorPages();
+            app.MapHub<ChatHub>("/chatHub");
 
             app.Run();
         }

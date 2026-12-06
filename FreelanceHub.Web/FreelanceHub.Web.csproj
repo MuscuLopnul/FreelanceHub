@@ -22,6 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\FreelanceHub.Chat\FreelanceHub.Chat\FreelanceHub.Chat.csproj" />
     <ProjectReference Include="..\FreelanceHub.Data\FreelanceHub.Data.csproj" />
     <ProjectReference Include="..\FreelanceHub.Services.Core\FreelanceHub.Services.Core.csproj" />
     <ProjectReference Include="..\FreelanceHub.Web.ViewModels\FreelanceHub.Web.ViewModels.csproj" />
