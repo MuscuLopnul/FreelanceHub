@@ -1,0 +1,93 @@
+﻿@using FreelanceHub.Common.Enums
+@model FreelanceHub.Web.ViewModels.Proposal.MyProposalDetailsViewModel
+
+@{
+    ViewData["Title"] = "Proposal Details";
+
+    string badgeClass = "bg-secondary";
+
+    if (Model.Status == ProposalStatus.Accepted)
+    {
+        badgeClass = "bg-success";
+    }
+    else if (Model.Status == ProposalStatus.Rejected)
+    {
+        badgeClass = "bg-danger";
+    }
+}
+
+<section class="catalog-header">
+    <span class="eyebrow">@Model.Category</span>
+
+    <h1>@Model.ProjectTitle</h1>
+</section>
+
+@if (Model.Status == ProposalStatus.Accepted)
+{
+    <div class="alert alert-success">
+        Your proposal was accepted. You are the freelancer of this project.
+    </div>
+}
+
+@if (Model.Status == ProposalStatus.Rejected)
+{
+    <div class="alert alert-danger">
+        Your proposal was not accepted for this project.
+    </div>
+}
+
+<div class="card mb-4">
+    <div class="card-body">
+
+        <h4>
+            My proposal
+            <span class="badge @badgeClass">@Model.Status</span>
+        </h4>
+
+        <p style="white-space: pre-line">@Model.Message</p>
+
+        <p>
+            <strong>My price:</strong>
+            €@Model.Price.ToString("F2")
+        </p>
+
+        <p class="text-muted">
+            Sent on @Model.CreatedOn.ToString("dd.MM.yyyy")
+        </p>
+
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+
+        <h4>
+            Project
+            <span class="badge bg-secondary">@Model.ProjectStatus</span>
+        </h4>
+
+        <p>@Model.ProjectDescription</p>
+
+        <hr />
+
+        <p>
+            <strong>Client:</strong>
+            @Model.ClientName
+        </p>
+
+        <p>
+            <strong>Budget:</strong>
+            €@Model.Budget.ToString("F2")
+        </p>
+
+        <p>
+            <strong>Deadline:</strong>
+            @Model.Deadline.ToString("dd.MM.yyyy")
+        </p>
+
+        <a asp-action="Mine" class="btn btn-secondary">
+            Back to my proposals
+        </a>
+
+    </div>
+</div>

@@ -96,6 +96,43 @@ namespace FreelanceHub.Web.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Freelancer")]
+        public async Task<IActionResult> Mine()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (userId == null)
+            {
+                return Challenge();
+            }
+
+            var proposals = await _proposalService.GetMyProposalsAsync(userId);
+
+            return View(proposals);
+        }
+
+        [HttpGet]
+        [Authorize(Roles = "Freelancer")]
+        public async Task<IActionResult> Details(Guid id)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (userId == null)
+            {
+                return Challenge();
+            }
+
+            var model = await _proposalService.GetMyProposalDetailsAsync(id, userId);
+
+            if (model == null)
+            {
+                return NotFound();
+            }
+
+            return View(model);
+        }
+
+        [HttpGet]
         [Authorize(Roles = "Client")]
         public async Task<IActionResult> ForProject(Guid id)
         {

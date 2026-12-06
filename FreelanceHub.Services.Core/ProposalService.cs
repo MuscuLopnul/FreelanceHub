@@ -204,5 +204,48 @@ namespace FreelanceHub.Services.Core
 
             return true;
         }
+
+        public async Task<IEnumerable<MyProposalViewModel>> GetMyProposalsAsync(string freelancerId)
+        {
+            return await _proposalRepository.GetAllAttached()
+                .AsNoTracking()
+                .Where(p => p.FreelancerId == freelancerId && !p.Project.IsDeleted)
+                .OrderByDescending(p => p.CreatedOn)
+                .Select(p => new MyProposalViewModel
+                {
+                    Id = p.Id,
+                    ProjectId = p.ProjectId,
+                    ProjectTitle = p.Project.Title,
+                    Price = p.Price,
+                    CreatedOn = p.CreatedOn,
+                    Status = p.Status,
+                    ProjectStatus = p.Project.Status
+                })
+                .ToListAsync();
+        }
+
+        public async Task<MyProposalDetailsViewModel?> GetMyProposalDetailsAsync(Guid proposalId, string freelancerId)
+        {
+            return await _proposalRepository.GetAllAttached()
+                .AsNoTracking()
+                .Where(p => p.Id == proposalId && p.FreelancerId == freelancerId && !p.Project.IsDeleted)
+                .Select(p => new MyProposalDetailsViewModel
+                {
+                    Id = p.Id,
+                    Message = p.Message,
+                    Price = p.Price,
+                    CreatedOn = p.CreatedOn,
+                    Status = p.Status,
+                    ProjectId = p.ProjectId,
+                    ProjectTitle = p.Project.Title,
+                    ProjectDescription = p.Project.Description,
+                    Category = p.Project.Category.Name,
+                    Budget = p.Project.Budget,
+                    Deadline = p.Project.Deadline,
+                    ProjectStatus = p.Project.Status,
+                    ClientName = p.Project.Client.FirstName + " " + p.Project.Client.LastName
+                })
+                .FirstOrDefaultAsync();
+        }
     }
 }

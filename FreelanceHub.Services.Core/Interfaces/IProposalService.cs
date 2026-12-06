@@ -17,5 +17,9 @@ namespace FreelanceHub.Services.Core.Interfaces
         Task<bool> AcceptAsync(Guid proposalId, string clientId);
 
         Task<bool> RejectAsync(Guid proposalId, string clientId);
+
+        Task<IEnumerable<MyProposalViewModel>> GetMyProposalsAsync(string freelancerId);
+
+        Task<MyProposalDetailsViewModel?> GetMyProposalDetailsAsync(Guid proposalId, string freelancerId);
     }
 }

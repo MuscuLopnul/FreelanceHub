@@ -1,0 +1,80 @@
+﻿@using FreelanceHub.Common.Enums
+@model IEnumerable<FreelanceHub.Web.ViewModels.Proposal.MyProposalViewModel>
+
+@{
+    ViewData["Title"] = "My Proposals";
+}
+
+<section class="catalog-header">
+    <span class="eyebrow">FREELANCEHUB / MY WORK</span>
+
+    <h1>My proposals.</h1>
+
+    <p>Track the status of your proposals and the projects you work on.</p>
+</section>
+
+@if (!Model.Any())
+{
+    <div class="catalog-empty">
+        <h3>You have not sent any proposals yet.</h3>
+        <p>Find a project and send your first proposal.</p>
+
+        <a asp-controller="Search" asp-action="Index" class="btn btn-primary">
+            Search projects
+        </a>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Project</th>
+                    <th>My price</th>
+                    <th>Sent on</th>
+                    <th>Proposal</th>
+                    <th>Project status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var proposal in Model)
+                {
+                    string badgeClass = "bg-secondary";
+
+                    if (proposal.Status == ProposalStatus.Accepted)
+                    {
+                        badgeClass = "bg-success";
+                    }
+                    else if (proposal.Status == ProposalStatus.Rejected)
+                    {
+                        badgeClass = "bg-danger";
+                    }
+
+                    <tr>
+                        <td>@proposal.ProjectTitle</td>
+
+                        <td>€@proposal.Price.ToString("F2")</td>
+
+                        <td>@proposal.CreatedOn.ToString("dd.MM.yyyy")</td>
+
+                        <td>
+                            <span class="badge @badgeClass">@proposal.Status</span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-secondary">@proposal.ProjectStatus</span>
+                        </td>
+
+                        <td>
+                            <a asp-action="Details" asp-route-id="@proposal.Id" class="btn btn-sm btn-primary">
+                                View
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
