@@ -40,7 +40,7 @@ namespace FreelanceHub.Web.Controllers
             {
                 TempData["Error"] = "You have already sent a proposal for this project.";
 
-                return RedirectToAction("Details", "Browse", new { id });
+                return RedirectToAction("Details", "Search", new { id });
             }
 
             ViewData["ProjectId"] = id;
@@ -72,7 +72,7 @@ namespace FreelanceHub.Web.Controllers
             {
                 TempData["Error"] = "You have already sent a proposal for this project.";
 
-                return RedirectToAction("Details", "Browse", new { id });
+                return RedirectToAction("Details", "Search", new { id });
             }
 
             if (ModelState.IsValid)
@@ -83,7 +83,7 @@ namespace FreelanceHub.Web.Controllers
                 {
                     TempData["Success"] = "Proposal sent successfully.";
 
-                    return RedirectToAction("Details", "Browse", new { id });
+                    return RedirectToAction("Details", "Search", new { id });
                 }
 
                 ModelState.AddModelError(string.Empty, "Could not send proposal.");

@@ -1,7 +1,7 @@
 ﻿@model FreelanceHub.Web.ViewModels.Project.ProjectCatalogViewModel
 
 @{
-    ViewData["Title"] = "Browse Projects";
+    ViewData["Title"] = "Search Projects";
 }
 
 <section class="catalog-header">
@@ -12,7 +12,7 @@
     <p>Discover projects that match your skills and interests.</p>
 </section>
 
-<form asp-controller="Browse" asp-action="Index" method="get" class="catalog-search">
+<form asp-controller="Search" asp-action="Index" method="get" class="catalog-search">
 
     <input type="text"
            name="search"
