@@ -1,27 +1,46 @@
-﻿
-<div id="chat-widget">
+﻿<div id="chat-widget" data-status="None">
 
-    <h3>Chat</h3>
+    <button id="chat-toggle" type="button" class="chat-launcher">
+        <span class="chat-dot"></span>
+        Chat
+    </button>
 
-    <p>
-        Chat status:
-        <strong id="chat-status">No chat</strong>
-    </p>
+    <div id="chat-panel" hidden>
 
-    <div id="chat-request" hidden>
-        <button id="chat-accept">Accept</button>
-        <button id="chat-decline">Decline</button>
+        <div class="chat-header">
+            <div>
+                <div class="chat-title">Chat</div>
+
+                <div class="chat-subtitle">
+                    <span class="chat-dot"></span>
+                    <span id="chat-status">No active chat</span>
+                </div>
+            </div>
+
+            <button id="chat-close" type="button" class="chat-close" aria-label="Close chat">&times;</button>
+        </div>
+
+        <div id="chat-error" class="chat-error" hidden></div>
+
+        <div id="chat-request" class="chat-request" hidden>
+            <span>You have a new chat request.</span>
+
+            <div class="chat-request-buttons">
+                <button id="chat-accept" type="button">Accept</button>
+                <button id="chat-decline" type="button">Decline</button>
+            </div>
+        </div>
+
+        <div id="chat-messages"></div>
+
+        <div id="chat-input-container" hidden>
+            <input id="chat-message-input" type="text" placeholder="Write a message..." maxlength="2000" autocomplete="off" />
+
+            <button id="chat-send" type="button">Send</button>
+        </div>
+
+        <button id="chat-end" type="button" hidden>End chat</button>
+
     </div>
-
-    <div id="chat-messages"></div>
-
-    <div id="chat-input-container" hidden>
-        <input id="chat-message-input" type="text"
-               placeholder="Message..." />
-
-        <button id="chat-send">Send</button>
-    </div>
-
-    <button id="chat-end" hidden>End Chat</button>
 
 </div>
