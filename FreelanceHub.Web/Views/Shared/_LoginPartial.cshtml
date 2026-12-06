@@ -3,6 +3,32 @@
 
 @inject SignInManager<ApplicationUser> SignInManager
 
+@{
+    string roleName = "User";
+    string roleClass = "role-user";
+
+    if (User.IsInRole("Administrator"))
+    {
+        roleName = "Admin";
+        roleClass = "role-admin";
+    }
+    else if (User.IsInRole("Manager"))
+    {
+        roleName = "Manager";
+        roleClass = "role-manager";
+    }
+    else if (User.IsInRole("Client"))
+    {
+        roleName = "Client";
+        roleClass = "role-client";
+    }
+    else if (User.IsInRole("Freelancer"))
+    {
+        roleName = "Freelancer";
+        roleClass = "role-freelancer";
+    }
+}
+
 <div class="hub-account">
 
     @if (SignInManager.IsSignedIn(User))
@@ -17,11 +43,15 @@
             </a>
         }
 
-        <a class="account-name"
-           asp-area="Identity"
-           asp-page="/Account/Manage/Index">
-            @(User.Identity?.Name)
-        </a>
+        <div class="account-info">
+            <a class="account-name"
+               asp-area="Identity"
+               asp-page="/Account/Manage/Index">
+                @(User.Identity?.Name)
+            </a>
+
+            <span class="role-badge @roleClass">@roleName</span>
+        </div>
 
         <form asp-area="Identity"
               asp-page="/Account/Logout"
