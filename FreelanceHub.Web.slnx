@@ -9,6 +9,9 @@
   <Folder Name="/Services/">
     <Project Path="FreelanceHub.Services.Core/FreelanceHub.Services.Core.csproj" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="FreelanceHub.Services.Tests/FreelanceHub.Services.Tests.csproj" Id="2173fcf8-51e6-4765-a585-5bf804c6d1cc" />
+  </Folder>
   <Folder Name="/Web/">
     <Project Path="FreelanceHub.Web.ViewModels/FreelanceHub.Web.ViewModels.csproj" />
     <Project Path="FreelanceHub.Web/FreelanceHub.Web.csproj" />
