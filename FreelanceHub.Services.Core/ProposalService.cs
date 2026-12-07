@@ -106,6 +106,7 @@ namespace FreelanceHub.Services.Core
                 .Select(p => new ProposalViewModel
                 {
                     Id = p.Id,
+                    FreelancerId = p.FreelancerId,
                     FreelancerName = p.Freelancer.FirstName + " " + p.Freelancer.LastName,
                     Message = p.Message,
                     Price = p.Price,

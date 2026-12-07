@@ -6,6 +6,8 @@ namespace FreelanceHub.Web.ViewModels.Proposal
     {
         public Guid Id { get; set; }
 
+        public string FreelancerId { get; set; } = string.Empty;
+
         public string FreelancerName { get; set; } = string.Empty;
 
         public string Message { get; set; } = string.Empty;

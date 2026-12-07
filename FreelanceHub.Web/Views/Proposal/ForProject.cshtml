@@ -44,7 +44,9 @@ else
             <div class="card-body">
 
                 <div class="d-flex justify-content-between">
-                    <h5>@proposal.FreelancerName</h5>
+                    <h5>
+                        <a asp-controller="Profile" asp-action="Details" asp-route-id="@proposal.FreelancerId">@proposal.FreelancerName</a>
+                    </h5>
 
                     <span class="badge bg-secondary">@proposal.Status</span>
                 </div>
