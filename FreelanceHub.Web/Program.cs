@@ -39,6 +39,7 @@ namespace FreelanceHub.Web
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IProposalService, ProposalService>();
             builder.Services.AddScoped<IReviewService, ReviewService>();
+            builder.Services.AddScoped<IProfileService, ProfileService>();
             builder.Services.AddSignalR(options =>
             {
                 options.EnableDetailedErrors = builder.Environment.IsDevelopment();
