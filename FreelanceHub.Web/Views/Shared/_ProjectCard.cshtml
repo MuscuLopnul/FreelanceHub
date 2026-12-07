@@ -1,0 +1,32 @@
+﻿@model FreelanceHub.Web.ViewModels.Project.ProjectViewModel
+
+<article class="project-card">
+
+    <span class="project-category">
+        @Model.Category
+    </span>
+
+    <h3>@Model.Title</h3>
+
+    <div class="project-budget">
+        €@Model.Budget.ToString("F2")
+    </div>
+
+    <p class="project-deadline">
+        Deadline: @Model.Deadline.ToString("dd.MM.yyyy")
+    </p>
+
+    <span class="badge bg-secondary">
+        @Model.Status
+    </span>
+
+    <div class="mt-3">
+        <a asp-controller="Search"
+           asp-action="Details"
+           asp-route-id="@Model.Id"
+           class="btn btn-primary">
+            View Project
+        </a>
+    </div>
+
+</article>

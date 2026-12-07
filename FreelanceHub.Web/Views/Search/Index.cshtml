@@ -60,76 +60,10 @@ else
 
         @foreach (var project in Model.Projects)
         {
-            <article class="project-card">
-
-                <span class="project-category">
-                    @project.Category
-                </span>
-
-                <h3>@project.Title</h3>
-
-                <div class="project-budget">
-                    €@project.Budget.ToString("F2")
-                </div>
-
-                <p class="project-deadline">
-                    Deadline: @project.Deadline.ToString("dd.MM.yyyy")
-                </p>
-
-                <span class="badge bg-secondary">
-                    @project.Status
-                </span>
-
-                <div class="mt-3">
-                    <a asp-action="Details"
-                       asp-route-id="@project.Id"
-                       class="btn btn-primary">
-                        View Project
-                    </a>
-                </div>
-
-            </article>
+            <partial name="_ProjectCard" model="project" />
         }
 
     </div>
 }
 
-@if (Model.TotalPages > 1)
-{
-    <div class="catalog-pagination">
-
-        @if (Model.PageNumber > 1)
-        {
-            <a asp-action="Index"
-               asp-route-search="@Model.Search"
-               asp-route-categoryId="@Model.CategoryId"
-               asp-route-pageNumber="@(Model.PageNumber - 1)"
-               class="btn btn-outline-dark">
-                Previous
-            </a>
-        }
-
-        @for (int i = 1; i <= Model.TotalPages; i++)
-        {
-            <a asp-action="Index"
-               asp-route-search="@Model.Search"
-               asp-route-categoryId="@Model.CategoryId"
-               asp-route-pageNumber="@i"
-               class="btn @(i == Model.PageNumber ? "btn-primary" : "btn-outline-dark")">
-                @i
-            </a>
-        }
-
-        @if (Model.PageNumber < Model.TotalPages)
-        {
-            <a asp-action="Index"
-               asp-route-search="@Model.Search"
-               asp-route-categoryId="@Model.CategoryId"
-               asp-route-pageNumber="@(Model.PageNumber + 1)"
-               class="btn btn-outline-dark">
-                Next
-            </a>
-        }
-
-    </div>
-}
+<partial name="_Pagination" model="Model" />

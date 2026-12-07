@@ -1,0 +1,44 @@
+﻿@model FreelanceHub.Web.ViewModels.Project.ProjectCatalogViewModel
+
+@if (Model.TotalPages > 1)
+{
+    <div class="catalog-pagination">
+
+        @if (Model.PageNumber > 1)
+        {
+            <a asp-controller="Search"
+               asp-action="Index"
+               asp-route-search="@Model.Search"
+               asp-route-categoryId="@Model.CategoryId"
+               asp-route-pageNumber="@(Model.PageNumber - 1)"
+               class="btn btn-outline-dark">
+                Previous
+            </a>
+        }
+
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <a asp-controller="Search"
+               asp-action="Index"
+               asp-route-search="@Model.Search"
+               asp-route-categoryId="@Model.CategoryId"
+               asp-route-pageNumber="@i"
+               class="btn @(i == Model.PageNumber ? "btn-primary" : "btn-outline-dark")">
+                @i
+            </a>
+        }
+
+        @if (Model.PageNumber < Model.TotalPages)
+        {
+            <a asp-controller="Search"
+               asp-action="Index"
+               asp-route-search="@Model.Search"
+               asp-route-categoryId="@Model.CategoryId"
+               asp-route-pageNumber="@(Model.PageNumber + 1)"
+               class="btn btn-outline-dark">
+                Next
+            </a>
+        }
+
+    </div>
+}
