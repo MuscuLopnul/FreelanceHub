@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using FreelanceHub.Services.Core;
 using FreelanceHub.Services.Core.Interfaces;
 using FreelanceHub.Chat;
+
 namespace FreelanceHub.Web
 {
     public class Program
@@ -40,7 +41,7 @@ namespace FreelanceHub.Web
             builder.Services.AddScoped<IReviewService, ReviewService>();
             builder.Services.AddSignalR(options =>
             {
-                options.EnableDetailedErrors = true;
+                options.EnableDetailedErrors = builder.Environment.IsDevelopment();
             });
 
             var app = builder.Build();
@@ -53,24 +54,27 @@ namespace FreelanceHub.Web
                 var roleManager = scope.ServiceProvider
                     .GetRequiredService<RoleManager<IdentityRole>>();
 
+                var userManager = scope.ServiceProvider
+                    .GetRequiredService<UserManager<ApplicationUser>>();
+
+                await context.Database.MigrateAsync();
+
                 await DatabaseSeeder.SeedCategoriesAsync(context);
                 await DatabaseSeeder.SeedRolesAsync(roleManager);
+                await DatabaseSeeder.SeedUsersAsync(userManager);
+                await DatabaseSeeder.SeedDemoDataAsync(context, userManager);
+
                 if (app.Environment.IsDevelopment())
                 {
-                    var userManager = scope.ServiceProvider
-                        .GetRequiredService<UserManager<ApplicationUser>>();
-
                     var adminEmail = app.Configuration["AdminEmail"];
 
                     if (!string.IsNullOrEmpty(adminEmail))
                     {
                         var admin = await userManager.FindByEmailAsync(adminEmail);
 
-                        if (admin != null &&
-                            !await userManager.IsInRoleAsync(admin, "Administrator"))
+                        if (admin != null && !await userManager.IsInRoleAsync(admin, "Administrator"))
                         {
-                            var result = await userManager.AddToRoleAsync(
-                                admin, "Administrator");
+                            var result = await userManager.AddToRoleAsync(admin, "Administrator");
 
                             if (!result.Succeeded)
                             {
@@ -81,6 +85,7 @@ namespace FreelanceHub.Web
                     }
                 }
             }
+
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Error/Index/500");
