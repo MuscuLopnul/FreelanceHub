@@ -1,0 +1,44 @@
+﻿@model FreelanceHub.Web.ViewModels.Profile.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Freelancer Profile";
+}
+
+<section class="catalog-header">
+    <span class="eyebrow">@Model.Profession</span>
+
+    <h1>@Model.FreelancerName</h1>
+</section>
+
+<div class="card">
+    <div class="card-body">
+
+        <p style="white-space: pre-line">@Model.Description</p>
+
+        <hr />
+
+        @if (!string.IsNullOrWhiteSpace(Model.Skills))
+        {
+            <p>
+                <strong>Skills:</strong>
+                @Model.Skills
+            </p>
+        }
+
+        <p>
+            <strong>Hourly rate:</strong>
+            €@Model.HourlyRate.ToString("F2")
+        </p>
+
+        @if (!string.IsNullOrWhiteSpace(Model.PortfolioUrl))
+        {
+            <p>
+                <strong>Portfolio:</strong>
+                <a href="@Model.PortfolioUrl" target="_blank" rel="noopener noreferrer">@Model.PortfolioUrl</a>
+            </p>
+        }
+
+        <button type="button" class="btn btn-secondary" onclick="history.back()">Back</button>
+
+    </div>
+</div>

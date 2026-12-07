@@ -1,0 +1,78 @@
+﻿@model FreelanceHub.Web.ViewModels.Profile.ProfileFormViewModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<section class="catalog-header">
+    <span class="eyebrow">FREELANCEHUB / PROFILE</span>
+
+    <h1>My profile.</h1>
+
+    <p>Tell clients who you are and what you do.</p>
+</section>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<div class="card">
+    <div class="card-body">
+
+        <form asp-action="Edit" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Profession" class="form-label"></label>
+
+                <input asp-for="Profession" class="form-control" placeholder="For example: Web Developer" />
+
+                <span asp-validation-for="Profession" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+
+                <textarea asp-for="Description" class="form-control" rows="5" placeholder="Describe your experience"></textarea>
+
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Skills" class="form-label"></label>
+
+                <input asp-for="Skills" class="form-control" placeholder="For example: C#, ASP.NET Core, SQL" />
+
+                <span asp-validation-for="Skills" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PortfolioUrl" class="form-label"></label>
+
+                <input asp-for="PortfolioUrl" class="form-control" placeholder="https://" />
+
+                <span asp-validation-for="PortfolioUrl" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="HourlyRate" class="form-label"></label>
+
+                <input asp-for="HourlyRate" class="form-control" />
+
+                <span asp-validation-for="HourlyRate" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Profile</button>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

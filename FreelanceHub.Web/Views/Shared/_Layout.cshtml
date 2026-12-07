@@ -80,7 +80,17 @@
                                 </a>
                             </li>
                         }
-
+                        @if (User.IsInRole("Freelancer") && !User.IsInRole("Administrator"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area=""
+                                   asp-controller="Profile"
+                                   asp-action="Edit">
+                                    My Profile
+                                </a>
+                            </li>
+                        }
                         @if (User.IsInRole("Manager") || User.IsInRole("Administrator"))
                         {
                             <li class="nav-item">
