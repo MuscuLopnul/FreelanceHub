@@ -14,6 +14,11 @@ namespace FreelanceHub.Web.Controllers
 
         public async Task<IActionResult> Index(string? search, int? categoryId, int pageNumber = 1)
         {
+            if (User.IsInRole("Administrator"))
+            {
+                return NotFound();
+            }
+
             var model = await _projectService.GetOpenProjectsAsync(search, categoryId, pageNumber);
 
             return View(model);
@@ -22,6 +27,11 @@ namespace FreelanceHub.Web.Controllers
         [HttpGet]
         public async Task<IActionResult> Details(Guid id)
         {
+            if (User.IsInRole("Administrator"))
+            {
+                return NotFound();
+            }
+
             var project = await _projectService.GetOpenProjectDetailsAsync(id);
 
             if (project == null)
