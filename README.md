@@ -6,6 +6,11 @@ When the work is done, the client completes the project and leaves a review.
 
 This project was built as the ASP.NET Advanced course project.
 
+
+## Demo video
+
+A short silent demo with Bulgarian captions showing the main features: https://youtu.be/MLif-pwasQU
+
 ## Main features
 
 - Register, log in and log out (ASP.NET Core Identity). On registration the user chooses to be a **Client** or a **Freelancer**.
